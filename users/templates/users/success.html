@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block title %}Order Successful{% endblock %}
+
+{% block content %}
+  <h1>Thank you for your order!</h1>
+  <p>Your order has been successfully placed. Your order number is <strong>#{{ order.id }}</strong>.</p>
+  <p>An email with the order details has been sent to <strong>{{ order.email }}</strong>.</p>
+
+  {% if can_create_account %}
+  <hr>
+  <h3>Create an Account for Faster Checkout Next Time!</h3>
+  <p>Use your email (<strong>{{ order.email }}</strong>) to create a password and save your details.</p>
+  <!-- THE FORM FOR THE MAGIC STEP -->
+  <form action="{% url 'users:create_account_from_order' %}" method="post">
+      {% csrf_token %}
+      <input type="hidden" name="email" value="{{ order.email }}">
+      <div>
+          <label for="password">Choose a Password:</label>
+          <input type="password" name="password" id="password" required>
+      </div>
+      <button type="submit">Create My Account</button>
+  </form>
+  {% else %}
+    {% if order.user %}
+        <p>This order is already linked to your account.</p>
+    {% endif %}
+  {% endif %}
+{% endblock %}

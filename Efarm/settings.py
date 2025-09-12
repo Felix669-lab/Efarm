@@ -37,6 +37,15 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+# Custom Apps
+    'core',
+    'users',
+    'products',
+    'cart',
+    'orders',
+    'payments',
+
+
 ]
 
 MIDDLEWARE = [
@@ -61,6 +70,7 @@ TEMPLATES = [
                 'django.template.context_processors.request',
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
+                'cart.cart.cart',
             ],
         },
     },
@@ -120,3 +130,14 @@ STATIC_URL = 'static/'
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+
+
+# M-Pesa Daraja API Settings (SANDBOX CREDENTIALS FOR TESTING)
+MPESA_CONSUMER_KEY = 'xtiwDnGaaCJqvoWGkHCki2ISPSl1S0KuBXsWJsGE9H9Z31nj' # e.g., 'nkqy6j...'
+MPESA_CONSUMER_SECRET = 'SvA1JEvmqQq1ocxlLDA6YmZn0ggLiAq0tKzDvMIAO9N9rMf4FzIAIbxbewEyESjW'
+#MPESA_SHORTCODE = '' # e.g., '174379'
+MPESA_PASSKEY = 'bfb279f9aa9bdbcf158e97dd71a467cd2e0c893059b10f78e6b72ada1ed2c919'
+
+# The full URL to your callback view. During development, use a tool like Ngrok to expose your local server.
+# Example: 'https://a1b2c3d4.ngrok.io/payments/mpesa-callback/'
+MPESA_CALLBACK_URL = 'YOUR_MPESA_CALLBACK_URL_HERE'
